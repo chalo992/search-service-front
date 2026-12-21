@@ -1,4 +1,4 @@
-npm run set-role -- tu-email@gmail.com admin# search-service-admin (front)
+# search-service-front
 
 Panel en Next.js (App Router) + TypeScript para el backend `search-service-back` (NestJS).
 
@@ -15,20 +15,24 @@ Panel en Next.js (App Router) + TypeScript para el backend `search-service-back`
   integrarlo en otros sitios.
 - **Cuenta y API Key**: generar, regenerar y revocar la API Key de la cuenta.
 
-## Instalación
+## Levantar la aplicación completa (recomendado)
+
+El front se levanta **junto con el back** desde el `docker-compose.yml` de
+[search-service-back](https://github.com/chalo992/search-service-back): clonar los dos repos uno al lado
+del otro y seguir los pasos de "Desde cero con Docker" de su README. Queda en http://localhost:3001.
+
+En ese caso no hace falta `.env.local`: el compose le pasa al build la URL del gateway
+(`http://localhost`) y los datos de Auth0.
+
+## Desarrollo sin Docker
+
+Con el back corriendo en http://localhost:3000 (`npm run start:dev` en el back):
 
 ```bash
 npm install
-cp .env.example .env.local   # completar las variables
+cp .env.example .env.local   # ya trae los valores de Auth0 del proyecto
 npm run dev                  # http://localhost:3001
 ```
-
-## Docker
-
-Este front se levanta junto con los microservicios del back desde el `docker-compose.yml` de
-`search-service-back` (servicio `front`, en http://localhost:3001). El build usa el `Dockerfile` de
-esta carpeta: `NEXT_PUBLIC_API_URL` apunta al gateway (`http://localhost`) y las variables de Auth0 se
-toman de `.env.local`.
 
 ## Variables de entorno
 
