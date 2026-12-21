@@ -16,13 +16,13 @@ export function Pagination({ page, limit, total, onChange }: PaginationProps) {
         {from}–{to} de {total}
       </span>
       <div className="row-actions">
-        <button className="btn btn-sm" disabled={page <= 1} onClick={() => onChange(page - 1)}>
+        <button type="button" className="btn btn-sm" disabled={page <= 1} onClick={() => onChange(page - 1)}>
           ← Anterior
         </button>
         <span className="page-num">
           {page} / {pages}
         </span>
-        <button className="btn btn-sm" disabled={page >= pages} onClick={() => onChange(page + 1)}>
+        <button type="button" className="btn btn-sm" disabled={page >= pages} onClick={() => onChange(page + 1)}>
           Siguiente →
         </button>
       </div>

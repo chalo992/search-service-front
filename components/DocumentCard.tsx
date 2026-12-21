@@ -71,7 +71,7 @@ export function DocumentCard({ doc, highlight, showSite }: DocumentCardProps) {
         <div className="doc-meta">
           {showSite && siteName(doc.site) && <span className="badge">{siteName(doc.site)}</span>}
           {isAdmin && typeof doc.score === 'number' && <span className="badge">score {doc.score.toFixed(2)}</span>}
-          <button className="btn btn-sm btn-ghost" onClick={() => setOpen((v) => !v)}>
+          <button type="button" className="btn btn-sm btn-ghost" onClick={() => setOpen((v) => !v)}>
             {open ? 'Ocultar detalles' : 'Ver todos los detalles'}
           </button>
         </div>
