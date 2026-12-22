@@ -61,6 +61,25 @@ export function ChatThread({
     }
   }, [lastId, messages.length]);
 
+  // El cuadro crece con el texto hasta el max-height del CSS; recién ahí aparece el scroll
+  useLayoutEffect(() => {
+    function fit() {
+      const el = inputRef.current;
+      const list = listRef.current;
+      if (!el) return;
+      const atBottom = !!list && list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+      el.style.height = 'auto';
+      const full = el.scrollHeight + (el.offsetHeight - el.clientHeight); // + bordes
+      el.style.height = `${full}px`;
+      el.style.overflowY = full > el.offsetHeight + 1 ? 'auto' : 'hidden';
+      // Al achicarse la lista, no perder de vista el último mensaje
+      if (list && atBottom) list.scrollTop = list.scrollHeight;
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [text]);
+
   useEffect(() => {
     if (!draftRequest) return;
     setText(draftRequest.text);
