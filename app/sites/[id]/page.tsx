@@ -185,7 +185,7 @@ export default function SiteDetailPage() {
                 </td>
                 <td>
                   <StatusPill status={snap.status} />
-                  {snap._id === site.lastSnapshot && <span className="badge" style={{ marginLeft: 6 }}>más reciente</span>}
+                  {snap._id === site.lastSnapshot && <span className="badge" style={{ marginLeft: 6 }}>en uso en la búsqueda</span>}
                 </td>
                 <td>{snap.pagesVisited}</td>
                 <td>{snap.documentsCount}</td>
